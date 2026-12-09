@@ -15,7 +15,7 @@
  */
 package app.cash.burst.kotlin
 
-import org.jetbrains.kotlin.config.JvmTarget
+import app.cash.burst.burst_kotlin_plugin_tests.TestBuildConfig
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.IGNORE_DEXING
 import org.jetbrains.kotlin.test.directives.FirDiagnosticsDirectives.DISABLE_GENERATED_FIR_TAGS
@@ -38,7 +38,7 @@ abstract class AbstractDiagnosticTest : AbstractPhasedJvmDiagnosticLightTreeTest
       configurePlugin()
 
       defaultDirectives {
-        JVM_TARGET.with(JvmTarget.JVM_1_8)
+        JVM_TARGET.with(TestBuildConfig.JVM_TARGET)
         +FULL_JDK
 
         +IGNORE_DEXING

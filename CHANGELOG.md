@@ -3,7 +3,9 @@
 ## [Unreleased]
 [Unreleased]: https://github.com/cashapp/burst/compare/2.14.0...HEAD
 
-Nothing yet!
+**Added**
+
+* Support Kotlin 2.5.0.
 
 ## [2.14.0]
 [2.14.0]: https://github.com/cashapp/burst/releases/2.14.0

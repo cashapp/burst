@@ -89,4 +89,6 @@ object ClasspathBasedStandardLibrariesPathProvider : KotlinStandardLibrariesPath
   override fun webStdlibForTests(): File {
     TODO("Not yet implemented")
   }
+
+  override fun scriptingCommonJarForTests(): File = getFile("kotlin-scripting-common")
 }

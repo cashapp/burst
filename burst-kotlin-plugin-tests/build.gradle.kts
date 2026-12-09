@@ -1,8 +1,15 @@
 plugins {
   kotlin("jvm")
+  alias(libs.plugins.buildconfig)
 }
 
 val burstRuntimeClasspath: Configuration by configurations.creating
+
+buildConfig {
+  sourceSets.getByName("test") {
+    this.buildConfigField("org.jetbrains.kotlin.config.JvmTarget","JVM_TARGET", kotlin.compilerOptions.jvmTarget.map { "JvmTarget.fromString(\"${it.target}\")!!" })
+  }
+}
 
 dependencies {
   testImplementation(kotlin("compiler"))
@@ -26,6 +33,7 @@ dependencies {
   testRuntimeOnly(kotlin("test"))
   testRuntimeOnly(kotlin("script-runtime"))
   testRuntimeOnly(kotlin("annotations-jvm"))
+  testRuntimeOnly(kotlin("scripting-common"))
 }
 
 tasks.register<JavaExec>("generateTests") {

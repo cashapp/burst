@@ -101,7 +101,7 @@ allprojects {
     enabled = project.findProperty("signingInMemoryKey") != null
   }
 
-  val javaVersion = JavaVersion.VERSION_1_8
+  val javaVersion = JavaVersion.VERSION_17
 
   plugins.withId("org.jetbrains.kotlin.multiplatform") {
     val kotlin = extensions.getByName("kotlin") as KotlinMultiplatformExtension
