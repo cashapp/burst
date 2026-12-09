@@ -1,7 +1,12 @@
 # Change Log
 
 ## [Unreleased]
-[Unreleased]: https://github.com/cashapp/burst/compare/2.14.0...HEAD
+[Unreleased]: https://github.com/cashapp/burst/compare/2.15.0...HEAD
+
+Nothing here yet!
+
+## [2.15.0]
+[2.15.0]: https://github.com/cashapp/burst/releases/2.15.0
 
 **Added**
 
