@@ -69,6 +69,12 @@ public class IrDumpTestGenerated extends AbstractIrDumpTest {
     }
 
     @Test
+    @TestMetadata("NestedSuspendingFunctions.kt")
+    public void testNestedSuspendingFunctions() {
+      run("NestedSuspendingFunctions.kt");
+    }
+
+    @Test
     @TestMetadata("TestInterceptor.kt")
     public void testTestInterceptor() {
       run("TestInterceptor.kt");
