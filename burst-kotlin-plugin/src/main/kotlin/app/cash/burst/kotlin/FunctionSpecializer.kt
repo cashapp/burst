@@ -156,7 +156,8 @@ internal class FunctionSpecializer(
    * suspending and that accepts a `TestScope` parameter.
    */
   private fun createSuspendingOverload(original: TestFunction.Suspending): IrSimpleFunction {
-    val result = original.function.deepCopyWithSymbols(originalParent)
+    val result = original.function.deepCopyWithSymbols(originalParent).patchAttributeOwnerIds()
+
     val runTestCall = TestFunctionReader(burstApis).readRunTestCall(result)!!
 
     result.isSuspend = true

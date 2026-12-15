@@ -3,7 +3,9 @@
 ## [Unreleased]
 [Unreleased]: https://github.com/cashapp/burst/compare/2.15.0...HEAD
 
-Nothing here yet!
+**Fixed**
+
+* Fix error caused by nested and local suspending functions.
 
 ## [2.15.0]
 [2.15.0]: https://github.com/cashapp/burst/releases/2.15.0

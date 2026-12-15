@@ -109,7 +109,7 @@ private class BurstValuesArgument(
   override val isDefault = index == 0
   override val name = value.suggestedName() ?: index.toString()
 
-  override fun expression() = value.deepCopyWithSymbols(parameter.parent)
+  override fun expression() = value.deepCopyWithSymbols(parameter.parent).patchAttributeOwnerIds()
 
   override fun <R, D> accept(visitor: IrVisitor<R, D>, data: D): R {
     return value.accept(visitor, data)

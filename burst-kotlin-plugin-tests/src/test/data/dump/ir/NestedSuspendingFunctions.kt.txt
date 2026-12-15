@@ -1,0 +1,104 @@
+@Burst
+class CoffeeTest {
+  val log: MutableList<String>
+    field = mutableListOf<String>()
+    get
+
+  constructor() /* primary */ {
+    super/*Any*/()
+    /* <init>() */
+
+  }
+
+  @Test
+  fun test() {
+    val tmp0_receiver: CoffeeTest = <this>
+    val tmp1_12: Int = 12
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      tmp0_receiver.test(volume = tmp1_12, testScope = <this>)
+    }
+)
+  }
+
+  fun test(volume: Int = burstValues<Int>(default = 12, rest = [16, 20])) {
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      val logic: <no name provided> = { // BLOCK
+        local class <no name provided> : BusinessLogic {
+          constructor() /* primary */ {
+            super/*Any*/()
+            /* <init>() */
+
+          }
+
+          override suspend fun doThing() {
+            plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "did the thing " + volume)
+          }
+
+        }
+
+        <no name provided>()
+      }
+      local suspend fun innerTest() {
+        plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "oh! " + volume)
+      }
+
+      innerTest()
+      logic.doThing()
+    }
+)
+  }
+
+  suspend fun test(volume: Int = burstValues<Int>(default = 12, rest = [16, 20]), testScope: TestScope) {
+    local suspend fun TestScope.<anonymous>() {
+      val logic: <no name provided> = { // BLOCK
+        local class <no name provided> : BusinessLogic {
+          constructor() /* primary */ {
+            super/*Any*/()
+            /* <init>() */
+
+          }
+
+          override suspend fun doThing() {
+            plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "did the thing " + volume)
+          }
+
+        }
+
+        <no name provided>()
+      }
+      local suspend fun innerTest() {
+        plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "oh! " + volume)
+      }
+
+      innerTest()
+      logic.doThing()
+    }
+.invoke(p1 = testScope)
+  }
+
+  @Test
+  fun test_16() {
+    val tmp0_receiver: CoffeeTest = <this>
+    val tmp1_16: Int = 16
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      tmp0_receiver.test(volume = tmp1_16, testScope = <this>)
+    }
+)
+  }
+
+  @Test
+  fun test_20() {
+    val tmp0_receiver: CoffeeTest = <this>
+    val tmp1_20: Int = 20
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      tmp0_receiver.test(volume = tmp1_20, testScope = <this>)
+    }
+)
+  }
+
+}
+
+interface BusinessLogic {
+  abstract suspend fun doThing()
+
+}
