@@ -1,0 +1,142 @@
+@Burst
+class CoffeeTest {
+  val log: MutableList<String>
+    field = mutableListOf<String>()
+    get
+
+  constructor() /* primary */ {
+    super/*Any*/()
+    /* <init>() */
+
+  }
+
+  @Test
+  fun test() {
+    val tmp0_receiver: CoffeeTest = <this>
+    val tmp1_0: <no name provided> = { // BLOCK
+      local class <no name provided> : BusinessLogic {
+        constructor() /* primary */ {
+          super/*Any*/()
+          /* <init>() */
+
+        }
+
+        override suspend fun doThing(): String {
+          return "A"
+        }
+
+      }
+
+      <no name provided>()
+    }
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      tmp0_receiver.test(logic = tmp1_0, testScope = <this>)
+    }
+)
+  }
+
+  fun test(logic: BusinessLogic = burstValues<BusinessLogic>(default = { // BLOCK
+    local class <no name provided> : BusinessLogic {
+      constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      override suspend fun doThing(): String {
+        return "A"
+      }
+
+    }
+
+    <no name provided>()
+  }, rest = [{ // BLOCK
+    local class <no name provided> : BusinessLogic {
+      constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      override suspend fun doThing(): String {
+        return "B"
+      }
+
+    }
+
+    <no name provided>()
+  }])) {
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "test " + logic.doThing())
+    }
+)
+  }
+
+  suspend fun test(logic: BusinessLogic = burstValues<BusinessLogic>(default = { // BLOCK
+    local class <no name provided> : BusinessLogic {
+      constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      override suspend fun doThing(): String {
+        return "A"
+      }
+
+    }
+
+    <no name provided>()
+  }, rest = [{ // BLOCK
+    local class <no name provided> : BusinessLogic {
+      constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      override suspend fun doThing(): String {
+        return "B"
+      }
+
+    }
+
+    <no name provided>()
+  }]), testScope: TestScope) {
+    local suspend fun TestScope.<anonymous>() {
+      plusAssign<String>(/* <this> = <this>.<get-log>(), */ element = "test " + logic.doThing())
+    }
+.invoke(p1 = testScope)
+  }
+
+  @Test
+  fun test_1() {
+    val tmp0_receiver: CoffeeTest = <this>
+    val tmp1_1: <no name provided> = { // BLOCK
+      local class <no name provided> : BusinessLogic {
+        constructor() /* primary */ {
+          super/*Any*/()
+          /* <init>() */
+
+        }
+
+        override suspend fun doThing(): String {
+          return "B"
+        }
+
+      }
+
+      <no name provided>()
+    }
+    return runTest(testBody = local suspend fun TestScope.<anonymous>() {
+      tmp0_receiver.test(logic = tmp1_1, testScope = <this>)
+    }
+)
+  }
+
+}
+
+interface BusinessLogic {
+  abstract suspend fun doThing(): String
+
+}

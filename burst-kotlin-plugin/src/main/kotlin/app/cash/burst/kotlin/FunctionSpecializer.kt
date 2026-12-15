@@ -18,7 +18,6 @@ package app.cash.burst.kotlin
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.jvm.functionByName
 import org.jetbrains.kotlin.descriptors.Modality
-import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
 import org.jetbrains.kotlin.ir.builders.declarations.buildFun
 import org.jetbrains.kotlin.ir.builders.declarations.buildReceiverParameter
@@ -34,8 +33,6 @@ import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.isUnit
 import org.jetbrains.kotlin.ir.util.deepCopyWithSymbols
 import org.jetbrains.kotlin.ir.util.patchDeclarationParents
-import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
-import org.jetbrains.kotlin.ir.visitors.acceptVoid
 import org.jetbrains.kotlin.name.Name
 
 /**
@@ -159,8 +156,7 @@ internal class FunctionSpecializer(
    * suspending and that accepts a `TestScope` parameter.
    */
   private fun createSuspendingOverload(original: TestFunction.Suspending): IrSimpleFunction {
-    val result = original.function.deepCopyWithSymbols(originalParent)
-    result.acceptVoid(PatchAttributeOwnerId)
+    val result = original.function.deepCopyWithSymbols(originalParent).patchAttributeOwnerIds()
 
     val runTestCall = TestFunctionReader(burstApis).readRunTestCall(result)!!
 
@@ -183,19 +179,6 @@ internal class FunctionSpecializer(
 
     result.patchDeclarationParents()
     return result
-  }
-
-  /**
-   * Patches the [IrElement.attributeOwnerId] in a deep-copied element tree to detach the copied
-   * elements from the originals.
-   *
-   * See: https://github.com/cashapp/burst/issues/388
-   */
-  object PatchAttributeOwnerId : IrVisitorVoid() {
-    override fun visitElement(element: IrElement) {
-      element.attributeOwnerId = element
-      element.acceptChildren(PatchAttributeOwnerId, null)
-    }
   }
 
   private fun createFunction(

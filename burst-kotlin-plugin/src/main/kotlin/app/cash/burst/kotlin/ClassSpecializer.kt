@@ -147,7 +147,7 @@ internal class ClassSpecializer(
     created.annotations +=
       original.annotations
         .filter { it.type.classFqName != burstFqName }
-        .map { it.deepCopyWithSymbols() }
+        .map { it.deepCopyWithSymbols().patchAttributeOwnerIds() }
 
     created
       .addConstructor { initDefaults(original) }
